@@ -244,7 +244,6 @@ function renderCart() {
 
     const paidCount = getPaidItemsCount();
 
-    // Banner informativ campanie 1–31 decembrie (Orice 2 produse = Microfon Cadou)
     let promoBannerHTML = '';
     if (paidCount === 0) {
         promoBannerHTML = `
@@ -553,13 +552,11 @@ let currentClientType = 'fizica';
 let activeDiscountPercent = 0;
 let activePromoCode = '';
 
-// Coduri promoționale valide
 const PROMO_CODES = {
     'instumentis10': 10,
     'instrumentis10': 10
 };
 
-// Comutator Persoană Fizică / Persoană Juridică
 const tabPersFizica = $('#tabPersFizica');
 const tabPersJuridica = $('#tabPersJuridica');
 const companyFieldsBox = $('#companyFieldsBox');
@@ -594,7 +591,6 @@ function setClientMode(mode) {
 if (tabPersFizica) tabPersFizica.onclick = () => setClientMode('fizica');
 if (tabPersJuridica) tabPersJuridica.onclick = () => setClientMode('juridica');
 
-// Aplicare / Eliminare Cod Promoțional
 const promoCodeInput = $('#promoCodeInput');
 const applyPromoBtn = $('#applyPromoBtn');
 const promoFeedback = $('#promoFeedback');
@@ -649,7 +645,6 @@ if (promoCodeInput) {
     });
 }
 
-// Randare sumar produse & calcul reducere în Checkout
 function renderCheckoutSummary() {
     const summaryList = $('#checkoutSummaryItems');
     if (!summaryList || typeof products === 'undefined') return;
@@ -725,7 +720,6 @@ function renderCheckoutSummary() {
     if (grandEl) grandEl.textContent = money(grandTotal);
 }
 
-// Butoane + / - în sumarul din checkout
 const checkoutSummaryItems = $('#checkoutSummaryItems');
 if (checkoutSummaryItems) {
     checkoutSummaryItems.addEventListener('click', (e) => {
@@ -756,7 +750,6 @@ if (checkoutSummaryItems) {
     });
 }
 
-// Validări telefon și card
 if (phoneInput) {
     phoneInput.addEventListener('input', (e) => {
         e.target.value = e.target.value.replace(/\D/g, '').substring(0, 10);
@@ -803,7 +796,6 @@ if (custPayment && cardDetailsContainer) {
     };
 }
 
-// Deschidere fereastră Checkout
 if (checkoutBtn) {
     checkoutBtn.onclick = (e) => {
         e.stopPropagation();
@@ -827,7 +819,6 @@ if (closeCheckoutModal) {
     };
 }
 
-// Trimitere comandă & afișare Pop-up Succes
 if (checkoutForm) {
     checkoutForm.onsubmit = (e) => {
         e.preventDefault();
@@ -856,7 +847,6 @@ if (checkoutForm) {
         const shipping = discountedSubtotal >= 500 ? 0 : 25;
         const totalAmount = discountedSubtotal + shipping;
 
-        // Scădem stocul produselor comandate (ignorând cadoul)
         state.cart.forEach(item => {
             if (item.id === FREE_MIC_ID) return;
             const p = products.find(prod => prod.id === item.id);
@@ -867,10 +857,8 @@ if (checkoutForm) {
         saveStocks();
         renderProducts();
 
-        // Generare număr comandă unic (ex: #IM-48291)
         const orderNumber = '#IM-' + Math.floor(10000 + Math.random() * 90000);
 
-        // Populare pop-up confirmare
         if ($('#succCustomerName')) $('#succCustomerName').textContent = name;
         if ($('#succEmail')) $('#succEmail').textContent = email;
         if ($('#succOrderNumber')) $('#succOrderNumber').textContent = orderNumber;
@@ -898,7 +886,6 @@ if (checkoutForm) {
             if ($('#succCompanyRow')) $('#succCompanyRow').style.display = 'none';
         }
 
-        // Golire coș, resetare cod promoțional și formular
         state.cart = [];
         save();
         renderCart();
@@ -921,13 +908,11 @@ if (checkoutForm) {
             promoFeedback.textContent = '';
         }
 
-        // Tranziție către Pop-up-ul de Succes
         if (imCheckoutBox) imCheckoutBox.style.display = 'none';
         if (imSuccessBox) imSuccessBox.style.display = 'block';
     };
 }
 
-// Buton copiere număr comandă
 const copyOrderCodeBtn = $('#copyOrderCodeBtn');
 if (copyOrderCodeBtn) {
     copyOrderCodeBtn.onclick = () => {
@@ -941,7 +926,6 @@ if (copyOrderCodeBtn) {
     };
 }
 
-// Buton închidere pop-up succes
 const finishSuccessBtn = $('#finishSuccessBtn');
 if (finishSuccessBtn) {
     finishSuccessBtn.onclick = () => {
@@ -983,10 +967,10 @@ if (menuBtn && nav) {
 
 
 /* ========================================
-17. ANIMAȚII LA DERULARE (SCROLL REVEAL)
+17. ANIMAȚII LA DERULARE (SCROLL REVEAL SIGUR PE MOBIL)
 ======================================== */
 
-const revealElements = document.querySelectorAll('section, .product, .feature-list article, .org-box, .map-card');
+const revealElements = document.querySelectorAll('section:not(#catalog), .feature-list article, .org-box, .map-card');
 revealElements.forEach(element => { element.classList.add('reveal'); });
 
 const revealObserver = new IntersectionObserver(entries => {
@@ -996,7 +980,7 @@ const revealObserver = new IntersectionObserver(entries => {
             revealObserver.unobserve(entry.target);
         }
     });
-}, { threshold: 0.12 });
+}, { threshold: 0.02 });
 
 revealElements.forEach(element => { revealObserver.observe(element); });
 
