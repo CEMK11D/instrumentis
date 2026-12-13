@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oferta de Crăciun | InstruMentis — Fiecare notă contează</title>
+  <link rel="stylesheet" href="craciun.css" />
+  <style>
+    /* Centrare perfectă pentru oferta unică de Crăciun */
+    .single-offer-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .single-offer-wrap .offer-card {
+      width: 100%;
+    }
+    .validity-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #f0d58a;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 1. ANIMAȚIE DE ÎNCEPUT CU BRAD ȘI CADOU CARE SE DESCHIDE -->
+<div class="intro-screen" id="introScreen">
+  <!-- Bradul tău împodobit pe fundal -->
+  <img src="assets/brad.jpg" alt="Brad de Crăciun" class="intro-tree">
+
+  <!-- Titlul și logo-ul sus -->
+  <div class="intro-header-group">
+    <div class="intro-ring">
+      <img src="assets/logo.jpg" alt="InstruMentis">
+    </div>
+    <div class="intro-eyebrow">InstruMentis • Ediție Limitată</div>
+    <h2 class="intro-title">Magia Crăciunului</h2>
+  </div>
+
+  <!-- Scena cu cele 3 cadouri -->
+  <div class="gifts-stage">
+    <!-- Cadou Stânga -->
+    <div class="gift-box side-gift left-gift">
+      <div class="gift-lid"><div class="gift-bow"></div></div>
+      <div class="gift-body"></div>
+    </div>
+
+    <!-- Cadou Mijloc (Vine spre ecran și se deschide) -->
+    <div class="gift-box hero-gift">
+      <div class="gift-light-burst"></div>
+      <div class="gift-lid"><div class="gift-bow"></div></div>
+      <div class="gift-body"></div>
+    </div>
+
+    <!-- Cadou Dreapta -->
+    <div class="gift-box side-gift right-gift">
+      <div class="gift-lid"><div class="gift-bow"></div></div>
+      <div class="gift-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. NINSOARE PE FUNDAL -->
+<canvas id="snowCanvas"></canvas>
+
+<!-- 3. BARA DE SUS ȘI HEADER -->
+<div class="top-banner">
+  🎄 CRĂCIUNUL VINE CU OFERTE MUZICALE! • VALABILĂ ÎN PERIOADA 15–31 DECEMBRIE 🎁
+</div>
+
+<header class="header">
+  <a href="index.html" class="brand-logo">
+    <img src="assets/logo.jpg" height="100" width="100" alt="Logo Instrumentis">
+  </a>
+  <a href="index.html" class="back-link">← Înapoi la site</a>
+</header>
+
+<!-- 4. SECȚIUNEA HERO & NUMĂRĂTOARE INVERSĂ -->
+<section class="hero">
+  <div class="festive-pill">🎄 Crăciunul vine cu oferte muzicale! 🎁</div>
+  <h1>Oferta de <span>Crăciun</span> InstruMentis.</h1>
+  <p>Profită de reducerea specială de sărbători valabilă exclusiv în perioada <strong>15–31 decembrie</strong>.</p>
+
+  <div class="countdown">
+    <div class="time-box"><b id="days">00</b><span>Zile</span></div>
+    <div class="time-box"><b id="hours">00</b><span>Ore</span></div>
+    <div class="time-box"><b id="minutes">00</b><span>Minute</span></div>
+    <div class="time-box"><b id="seconds">00</b><span>Secunde</span></div>
+  </div>
+</section>
+
+<!-- 5. SECȚIUNE OFERTĂ UNICĂ DE CRĂCIUN -->
+<section class="offers-section">
+  <div class="section-header">
+    <span>Ediție Limitată • 15–31 Decembrie</span>
+    <h2>Oferta Specială a Sărbătorilor</h2>
+  </div>
+
+  <div class="single-offer-wrap">
+    <article class="offer-card highlight">
+      <span class="discount-ribbon">-50% REDUCERE</span>
+      <div class="card-media">
+        <img src="assets/Chitară acustică.jpg" alt="Chitară Acustică">
+      </div>
+      <div class="card-body">
+        <span class="offer-cat">🎄 Crăciunul vine cu oferte muzicale! 🎁</span>
+        <h3>Chitară Acustică — Reducere 50%</h3>
+        <p>Sunet cald și echilibrat, partenerul ideal pentru colindele de iarnă și momentele petrecute alături de cei dragi.</p>
+        <ul class="perks">
+          <li>✓ Reducere specială de Crăciun: <strong>50%</strong></li>
+          <li>✓ Preț vechi: <s>470 LEI</s> → Preț nou: <strong>235 LEI</strong></li>
+          <li>✓ Ofertă valabilă doar în perioada <strong>15–31 decembrie</strong></li>
+        </ul>
+        <div style="margin-bottom: 14px;">
+          <span class="validity-badge">⏰ Valabilă doar în perioada 15–31 decembrie!</span>
+        </div>
+        <div class="card-footer">
+          <div class="price-row">
+            <span class="old-price">470 LEI</span>
+            <span class="new-price">235 LEI</span>
+          </div>
+          <button class="btn-offer" data-offer="Chitară Acustică — Reducere 50% (235 LEI, valabil 15–31 decembrie)">Rezervă oferta 🎁</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 6. FEREASTRĂ REZERVARE OFERTĂ & CONFIRMARE SUCCES (MODAL) -->
+<div class="modal-bg" id="offerModal">
+  <div class="modal-box im-rez-modal-box">
+    <button type="button" class="modal-close" id="closeModalBtn" aria-label="Închide">&times;</button>
+
+    <!-- PASUL 1: FORMULARUL DE REZERVARE -->
+    <div id="rezFormStep">
+      <span class="im-rez-badge">🎄 REZERVARE OFERTĂ SPECIALĂ</span>
+      <h3>Rezervă Oferta de Crăciun</h3>
+      <p id="selectedOfferName" class="modal-offer-title"></p>
+
+      <form id="offerForm" class="im-rez-form">
+        <div class="im-rez-field">
+          <label for="rezName">Nume și Prenume <span class="req">*</span></label>
+          <input type="text" id="rezName" required placeholder="Ex: Popescu Andrei" />
+        </div>
+
+        <div class="im-rez-row">
+          <div class="im-rez-field">
+            <label for="rezPhone">Telefon de contact <span class="req">*</span></label>
+            <input type="tel" id="rezPhone" required placeholder="07xxxxxxxx" maxlength="10" inputmode="numeric" autocomplete="tel" />
+          </div>
+
+          <div class="im-rez-field">
+            <label for="rezEmail">Adresă de Email <span class="req">*</span></label>
+            <input type="email" id="rezEmail" required placeholder="ex: andrei@email.ro" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="im-rez-field">
+          <label for="rezStore">Magazin ridicare rezervare <span class="req">*</span></label>
+          <select id="rezStore" required>
+            <option value="Showroom InstruMentis — Focșani, Bulevardul Gării nr. 25, Vrancea" selected>
+              📍 Showroom InstruMentis — Focșani, Bulevardul Gării nr. 25, Vrancea
+            </option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-offer im-rez-submit">Confirmă rezervarea 🎅</button>
+        <p class="im-rez-note">⏰ Oferta este valabilă în perioada 15–31 decembrie, în limita stocului.</p>
+      </form>
+    </div>
+
+    <!-- PASUL 2: POP-UP CONFIRMARE CU NUMĂR DE REZERVARE -->
+    <div id="rezSuccessStep" class="im-rez-success" style="display: none;">
+      <div class="im-rez-check">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <span class="im-rez-badge">REZERVARE ÎNREGISTRATĂ</span>
+      <h3>Rezervare Confirmată!</h3>
+      <p class="im-rez-sub">
+        Îți mulțumim, <strong id="succRezName"></strong>! Am trimis confirmarea rezervării pe <span id="succRezEmail" style="color:#f0d58a;"></span>.
+      </p>
+
+      <div class="im-rez-code-box">
+        <div>
+          <small>NUMĂR REZERVARE</small>
+          <strong id="succRezCode">#REZ-IM-0000</strong>
+        </div>
+        <button type="button" id="copyRezCodeBtn" class="im-rez-copy-btn">Copiază codul</button>
+      </div>
+
+      <div class="im-rez-receipt">
+        <div class="im-rez-receipt-row">
+          <span>Produs rezervat:</span>
+          <span id="succRezProduct" style="color:#fff; font-weight:600;"></span>
+        </div>
+        <div class="im-rez-receipt-row">
+          <span>Magazin ridicare:</span>
+          <span id="succRezStore"></span>
+        </div>
+        <div class="im-rez-receipt-row">
+          <span>Telefon contact:</span>
+          <span id="succRezPhone"></span>
+        </div>
+        <div class="im-rez-receipt-row">
+          <span>Valabilitate ofertă:</span>
+          <span>15 – 31 decembrie 2026</span>
+        </div>
+        <div class="im-rez-receipt-row total">
+          <span>Preț rezervat (-50%):</span>
+          <span style="color:#f0d58a; font-size:15px;">235 LEI</span>
+        </div>
+      </div>
+
+      <button type="button" id="doneRezBtn" class="btn-offer im-rez-submit">Înapoi la ofertă</button>
+    </div>
+  </div>
+</div>
+
+<!-- POP-UP EROARE / AVERTIZARE VALIDARE -->
+<div class="im-alert-overlay" id="imAlertModal">
+  <div class="im-alert-box">
+    <div class="im-alert-icon">!</div>
+    <span class="im-rez-badge" style="margin-bottom: 8px;">VERIFICARE DATE</span>
+    <h4 id="imAlertTitle">Număr de telefon incomplet</h4>
+    <p id="imAlertMsg">Te rugăm să introduci un număr de telefon valid format din exact 10 cifre (ex: 07xxxxxxxx).</p>
+    <button type="button" id="imAlertOkBtn" class="btn-offer im-rez-submit">Am înțeles</button>
+  </div>
+</div>
+
+
+<!-- 7. FOOTER -->
+<footer>
+  <p><strong class="gold-text">InstruMentis</strong> • Focșani, Bulevardul Gării 25, Vrancea, România</p>
+  <p>© 2026 InstruMentis • Firmă de exercițiu</p>
+</footer>
+
+<script src="craciun.js"></script>
+</body>
+</html>

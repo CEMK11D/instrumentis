@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instrumentis | Fiecare notă contează</title>
+<meta name="description" content="Instrumentis — instrumente muzicale, accesorii și echipamente audio.">
+<link rel="stylesheet" href="style.css">
+
+<!-- STILURI PENTRU SECȚIUNILE INTERACTIVE (FAQ, RECENZII, NEWSLETTER) -->
+<style>
+  /* --- FAQ + RECENZII + NEWSLETTER --- */
+  .im-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .im-faq-item {
+    background: #141416;
+    border: 1px solid #26262a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+    width: 100%;
+  }
+  .im-faq-item.open {
+    border-color: rgba(212, 175, 55, 0.5);
+  }
+  .im-faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: #fff;
+    padding: 18px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+  }
+  .im-faq-q:hover {
+    color: #d4af37;
+  }
+  .im-faq-icon {
+    color: #d4af37;
+    font-size: 20px;
+    font-weight: 400;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+  .im-faq-item.open .im-faq-icon {
+    transform: rotate(45deg);
+  }
+  .im-faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 22px;
+    color: #b4b4bc;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .im-faq-item.open .im-faq-a {
+    max-height: 220px;
+    padding: 0 22px 18px;
+  }
+  .im-review-form-box {
+    background: #141416;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .im-review-form-box h3 {
+    margin: 0;
+    font-size: 17px;
+    color: #fff;
+  }
+  .im-star-picker {
+    display: flex;
+    gap: 6px;
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .im-star-picker span {
+    color: #3f3f46;
+    transition: color 0.15s, transform 0.15s;
+  }
+  .im-star-picker span.active,
+  .im-star-picker span:hover {
+    color: #d4af37;
+    transform: scale(1.1);
+  }
+  .im-rev-input, .im-rev-textarea {
+    width: 100%;
+    background: #1d1d21;
+    border: 1px solid #2e2e34;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+  }
+  .im-rev-input:focus, .im-rev-textarea:focus {
+    border-color: #d4af37;
+  }
+  .im-reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+  .im-review-card {
+    background: #141416;
+    border: 1px solid #26262a;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .im-review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 10px;
+  }
+  .im-review-author {
+    font-weight: 600;
+    color: #fff;
+    font-size: 14px;
+  }
+  .im-review-stars {
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+  .im-del-rev-btn {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #f87171;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .im-del-rev-btn:hover {
+    background: rgba(239, 68, 68, 0.25);
+    color: #fff;
+  }
+  .im-review-prod {
+    font-size: 11px;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .im-review-text {
+    color: #c4c4cc;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* --- NEWSLETTER CURAT --- */
+  #newsletter .im-nl-label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: #a1a1aa;
+    width: 100%;
+  }
+  #newsletter .im-nl-input {
+    width: 100%;
+    padding: 13px 16px;
+    background: #141416;
+    border: 1px solid #2e2e34;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+  }
+  #newsletter .im-nl-input:focus {
+    border-color: #d4af37;
+  }
+</style>
+</head>
+<body>
+
+<!-- POP UP PARTE INTRARE SITE -->
+<div id="popup-termeni" class="popup-overlay">
+  <div class="popup-container">
+    <div class="popup-logo-badge">
+      <img src="assets/logo.jpg" alt="Logo InstruMentis" class="popup-logo-img">
+    </div>
+    <button id="buton-inchide" class="popup-close" aria-label="Închide">&times;</button>
+    <div class="popup-header">
+      <h2>Termeni și Condiții</h2>
+      <p class="popup-subtitle">Site-ul <strong>InstruMentis</strong> &bull; <em>Fiecare notă contează</em></p>
+    </div>
+    <div class="popup-body">
+      <p>
+        Bine ați venit pe site-ul nostru! Prin accesarea și utilizarea acestui site, sunteți de acord cu termenii și condițiile prezentate. Vă recomandăm să parcurgeți cu atenție această secțiune înainte de a utiliza serviciile și informațiile oferite.
+      </p>
+      <div class="popup-link-wrapper">
+        <a href="termeni.html" target="_blank" class="popup-link">Citește termenii și condițiile complete &rarr;</a>
+      </div>
+    </div>
+    <div class="popup-footer">
+      <button id="buton-confirma" class="popup-buton">Confirmă și continuă</button>
+    </div>
+  </div>
+</div>
+
+<div class="announcement">Livrare în România • Consultanță pentru alegerea instrumentului • Plată sigură</div>
+<header class="header">
+  <a class="brand" href="#acasa" aria-label="Instrumentis - pagina principală">
+    <img src="assets/logo.jpg" height="100" width="100" alt="Logo Instrumentis">
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#acasa">Acasă</a>
+    <a href="catalog.html">Catalog</a>
+    <a href="#despre">Despre noi</a>
+    <a href="#organizare">Organigramă</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="lang" id="langBtn">RO / EN</button>
+    <div id="google_translate_element" style="position: absolute; left: -9999px; top: -9999px;"></div>
+    
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+          pageLanguage: 'ro',
+          includedLanguages: 'en,ro',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+      document.getElementById('langBtn').addEventListener('click', function() {
+        var select = document.querySelector('.goog-te-combo');
+        if (select) {
+          var currentLang = select.value;
+          var nextLang = (currentLang === 'en') ? 'ro' : 'en';
+          select.value = nextLang;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          this.textContent = (nextLang === 'en') ? 'EN / RO' : 'RO / EN';
+        } else {
+          alert('Sistemul Google Translate se încarcă. Reîncearcă într-o secundă.');
+        }
+      });
+    </script>
+
+    <button class="cart-btn" id="cartOpen">Coș <span id="cartCount">0</span></button>
+    <button class="menu" id="menuBtn" aria-label="Meniu">☰</button>
+  </div>
+</header>
+
+<main id="acasa">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">INSTRUMENTIS • MUZICĂ • PASIUNE • PERFORMANȚĂ</p>
+    <h1>Fiecare notă <span>contează.</span></h1>
+    <p class="lead">Instrumente alese pentru cei care nu doar ascultă muzica, ci o creează.</p>
+    <div class="hero-actions" style="flex-wrap: wrap;">
+      <a class="btn gold" href="catalog.html">Descoperă catalogul</a>
+      <button type="button" class="btn outline" id="openSpotModalBtn">▶ Vezi Spotul Publicitar</button>
+      <a class="btn outline" href="#contact">Vorbește cu noi</a>
+    </div>
+    <div class="trust"><span>✓ Calitate</span><span>✓ Prețuri transparente</span><span>✓ Suport dedicat</span></div>
+  </div>
+  <div class="hero-art"><img src="assets/logo.jpg" alt="Chitară electrică Instrumentis"></div>
+</section>
+
+
+<section class="categories">
+  <div class="section-head"><p class="eyebrow">EXPLOREAZĂ</p><h2>Găsește-ți sunetul</h2></div>
+<div class="promo-grid">
+  <a href="catalog.html" class="promo-card">
+    <div class="promo-top">
+      <span class="promo-tag">01 • COLECȚIA COMPLETĂ</span>
+      <span class="promo-arrow">↗</span>
+    </div>
+    <h3>Catalog complet</h3>
+    <p>Explorează toate instrumentele muzicale, specificațiile tehnice și prețurile actualizate pe platforma noastră.</p>
+    <span class="promo-cta">Deschide catalogul →</span>
+  </a>
+
+  <a href="oferte.html" class="promo-card featured">
+    <div class="promo-top">
+      <span class="promo-tag">02 • REDUCERI LIMITATE</span>
+      <span class="promo-arrow">↗</span>
+    </div>
+    <h3>Oferte speciale</h3>
+    <p>Descoperă pachetele promoționale și instrumentele selectate la prețuri speciale în această perioadă.</p>
+    <span class="promo-cta">Vezi ofertele →</span>
+  </a>
+</div>
+
+</section>
+
+<section class="feature" id="prezentare">
+  <div>
+    <p class="eyebrow">PREZENTAREA FIRMEI</p>
+    <h2>Misiune, viziune și obiect de activitate.</h2>
+  </div>
+  <div class="feature-list">
+    <article>
+      <b>01</b>
+      <h3>Misiune</h3>
+      <ul class="im-company-bullets">
+        <li>Să vindem instrumente muzicale de calitate</li>
+        <li>Să oferim prețuri accesibile</li>
+        <li>Să ajutăm clienții să aleagă instrumentul potrivit</li>
+      </ul>
+    </article>
+
+    <article>
+      <b>02</b>
+      <h3>Viziune</h3>
+      <ul class="im-company-bullets">
+        <li>Să devenim un magazin cunoscut pentru instrumentele noastre</li>
+        <li>Să oferim produse pentru începători și profesioniști</li>
+        <li>Să aducem muzica în viața cât mai multor oameni</li>
+      </ul>
+    </article>
+
+    <article>
+      <b>03</b>
+      <h3>Obiect de activitate</h3>
+      <p>Obiectul de activitate al firmei este <strong>comerț cu amănuntul de bunuri culturale și recreative</strong>.</p>
+    </article>
+  </div>
+</section>
+
+<!-- SECȚIUNE SPOT PUBLICITAR OFICIAL -->
+<section class="spot-section" id="spot-video">
+  <div class="spot-wrapper">
+    <div class="spot-text">
+      <p class="eyebrow">CAMPANIE OFICIALĂ</p>
+      <h2>Fiecare notă contează — Spotul InstruMentis</h2>
+      <p>Ți s-a rupt o coardă sau vrei să îți reînnoiești instrumentul? Descoperă povestea InstruMentis și vino să ne vizitezi în magazinul nostru din Focșani, <strong>Bulevardul Gării nr. 25</strong>.</p>
+      <div class="spot-badges">
+        <span>📍 Bulevardul Gării nr. 25, Focșani</span>
+        <span>🎟️ Cod reducere 10% în coș: <strong>InstuMentis10</strong></span>
+      </div>
+      <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="catalog.html" class="btn gold">Vezi Catalogul →</a>
+        <button type="button" class="btn outline" id="openSpotModalBtn2">⛶ Deschide în mod Cinema</button>
+      </div>
+    </div>
+
+    <div class="spot-video-frame">
+      <video id="inlineSpotVideo" controls preload="metadata" playsinline>
+        <source src="assets/spot.mp4" type="video/mp4">
+        Browserul tău nu suportă redarea video.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="despre">
+  <div><p class="eyebrow">DESPRE NOI</p><h2>Un magazin construit în jurul pasiunii pentru muzică.</h2></div>
+  <div>
+    <p>Instrumentis este o firmă de exercițiu dedicată instrumentelor muzicale și echipamentelor pentru artiști, elevi și pasionați.</p>
+    <p>Scopul nostru este să oferim o experiență clară: produse, prețuri, informații și suport într-un singur loc.</p>
+  </div>
+</section>
+
+<section class="org" id="organizare">
+  <div class="section-head row">
+    <div><p class="eyebrow">ORGANIZARE</p><h2>Organigrama InstruMentis</h2></div>
+    <button type="button" class="btn outline" id="toggleOrgPeopleBtn">Arată persoanele</button>
+  </div>
+  <div class="org-tree-container">
+    <div class="org-top-branch">
+      <div class="org-box main" data-person="Dragomirică Alexandra"><b>DIRECTOR GENERAL</b></div>
+      <div class="org-stem-down">
+        <div class="org-secr-branch">
+          <div class="org-box secr" data-person="Bunădimineața Alesia Gabriela"><b>SECRETARIAT / ASISTENT</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="org-row-main">
+      <div class="org-column">
+        <div class="org-box dept" data-person="Agachi Ianis Andrei">ACHIZIȚII ȘI LOGISTICĂ</div>
+        <div class="org-box sub" data-person="Bangata Miruna Isabela">Relații Furnizori</div>
+        <div class="org-box sub" data-person="Isofache Mihail">Gestiune / Calitate</div>
+      </div>
+
+      <div class="org-column">
+        <div class="org-box dept" data-person="Iancu Rareș Andrei">COMERCIAL (VÂNZĂRI)</div>
+        <div class="org-box sub" data-person="Cerguță Clara Maria">Consultant Coarde / Suflat</div>
+        <div class="org-box sub" data-person="Desagă Ștefan Fănică">Consultant Clape / Percuție</div>
+        <div class="org-box sub" data-person="Băltățeanu Costin Cristian">Admin E-Commerce</div>
+      </div>
+
+      <div class="org-column">
+        <div class="org-box dept" data-person="Trofin Eliza Ioana">MARKETING & PR</div>
+        <div class="org-box sub" data-person="Hanu Gabriel">Social Media</div>
+        <div class="org-box sub" data-person="Șerban Răzvan">Evenimente</div>
+      </div>
+
+      <div class="org-column">
+        <div class="org-box dept" data-person="Velișcu Iulia Lăcrămioara">FINANCIAR-CONTABIL</div>
+        <div class="org-box sub" data-person="Răuță Cosmin">Contabilitate</div>
+      </div>
+
+      <div class="org-column">
+        <div class="org-box dept" data-person="Ilie Diana">RESURSE UMANE (HR)</div>
+        <div class="org-box sub" data-person="Panaite Melissa Andreea">Evaluare & SSM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. SECȚIUNE FAQ (ÎNTREBĂRI FRECVENTE) -->
+<section id="faq">
+  <div>
+    <p class="eyebrow">ÎNTREBĂRI FRECVENTE (FAQ)</p>
+    <h2>Tot ce trebuie să știi înainte de comandă</h2>
+    <p>Răspunsuri rapide la cele mai frecvente întrebări ale clienților InstruMentis.</p>
+  </div>
+
+  <div class="im-faq-list" id="imFaqList">
+    <div class="im-faq-item open">
+      <button type="button" class="im-faq-q">
+        <span>1. Cum pot plasa o comandă pe site-ul InstruMentis?</span>
+        <span class="im-faq-icon">+</span>
+      </button>
+      <div class="im-faq-a">
+        Intri în secțiunea <strong>Catalog</strong>, alegi instrumentele dorite apăsând pe butonul <em>„+ Coș”</em>, apoi deschizi coșul din colțul dreapta-sus și completezi formularul de finalizare a comenzii.
+      </div>
+    </div>
+
+    <div class="im-faq-item">
+      <button type="button" class="im-faq-q">
+        <span>2. Care este termenul de livrare și ce metode de plată sunt disponibile?</span>
+        <span class="im-faq-icon">+</span>
+      </button>
+      <div class="im-faq-a">
+        Livrarea se face prin curier rapid oriunde în România în <strong>2–5 zile lucrătoare</strong>. Poți alegeri între plata ramburs la curier (numerar) sau plata online cu cardul bancar.
+      </div>
+    </div>
+
+    <div class="im-faq-item">
+      <button type="button" class="im-faq-q">
+        <span>3. Pot returna un instrument dacă nu mi se potrivește?</span>
+        <span class="im-faq-icon">+</span>
+      </button>
+      <div class="im-faq-a">
+        Da, beneficiezi de drept legal de retur în termen de <strong>14 zile calendaristice</strong> de la primirea coletului, cu condiția ca instrumentul să fie în starea inițială și în ambalajul original.
+      </div>
+    </div>
+
+    <div class="im-faq-item">
+      <button type="button" class="im-faq-q">
+        <span>4. Oferiți consultanță pentru începători în alegerea primului instrument?</span>
+        <span class="im-faq-icon">+</span>
+      </button>
+      <div class="im-faq-a">
+        Desigur! Echipa noastră de consultanți îți stă la dispoziție prin formularul de contact, telefonic sau prin asistentul virtual din colțul paginii pentru a-ți recomanda modelul potrivit.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SISTEM DE RECENZII ȘI RATING -->
+<section id="recenzii">
+  <div>
+    <p class="eyebrow">RECENZII & RATING CLIENȚI</p>
+    <h2>Ce spun muzicienii despre noi</h2>
+    <p>Rating mediu: <strong style="color:#d4af37;" id="imAvgRating">5.0 / 5 ★</strong> (<span id="imRevCount">3</span> recenzii verificate)</p>
+
+    <form id="imReviewForm" class="im-review-form-box" style="margin-top:20px;">
+      <h3>Lasă o recenzie</h3>
+      <div>
+        <label style="font-size:12px; color:#a1a1aa; display:block; margin-bottom:4px;">Acordă o notă</label>
+        <div class="im-star-picker" id="imStarPicker">
+          <span data-val="1" class="active">★</span>
+          <span data-val="2" class="active">★</span>
+          <span data-val="3" class="active">★</span>
+          <span data-val="4" class="active">★</span>
+          <span data-val="5" class="active">★</span>
+        </div>
+        <input type="hidden" id="imRatingVal" value="5">
+      </div>
+      <input type="text" id="imRevName" class="im-rev-input" required placeholder="Numele tău (ex: Andrei M.)">
+      <input type="text" id="imRevProduct" class="im-rev-input" required placeholder="Produsul achiziționat (ex: Chitară electrică)">
+      <textarea id="imRevText" class="im-rev-textarea" rows="3" required placeholder="Scrie părerea ta despre produs sau serviciile noastre..."></textarea>
+      <button type="submit" class="btn gold" style="width:100%;">Publică recenzia</button>
+    </form>
+  </div>
+
+  <div class="im-reviews-list" id="imReviewsList"></div>
+</section>
+
+<!-- 3. ABONARE LA NEWSLETTER -->
+<section id="newsletter">
+  <div>
+    <p class="eyebrow">NEWSLETTER INSTRUMENTIS</p>
+    <h2>Fii primul care află de noile instrumente și reduceri</h2>
+    <p>Abonează-te gratuit și primești oferte exclusive, ghiduri pentru muzicieni și noutăți din catalogul nostru.</p>
+  </div>
+
+  <div>
+    <form id="imNewsletterForm" style="display:flex; flex-direction:column; gap:14px; width:100%;">
+      <label class="im-nl-label">
+        <span>Email</span>
+        <input type="email" id="imNlEmail" class="im-nl-input" required placeholder="email@exemplu.ro">
+      </label>
+      <button type="submit" class="btn gold" style="width:100%;">Abonează-te</button>
+      <p id="imNlFeedback" style="margin:0; font-size:13px; color:#4ade80; display:none;"></p>
+    </form>
+  </div>
+</section>
+
+<!-- 4. LOCAȚIE GEOGRAFICĂ (PENULTIMA) -->
+<section class="location">
+  <div><p class="eyebrow">LOCAȚIE GEOGRAFICĂ</p><h2>Focșani, Vrancea</h2><p>Firmă de exercițiu cu activitate orientată către clienții din România.</p></div>
+  <div class="map-card" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #2a2a2a;">
+    <iframe 
+        src="https://maps.google.com/maps?q=Colegiul%20Economic%20Mihail%20Kog%C4%83lniceanu%20Foc%C8%99ani&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+        width="100%" 
+        height="400" 
+        style="border:0; filter: grayscale(90%) invert(90%) contrast(120%);" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- 5. SECȚIUNEA DE CONTACT (ULTIMA ÎNAINTE DE FOOTER) -->
+<section class="contact" id="contact">
+  <div>
+    <p class="eyebrow">CONTACT</p>
+    <h2>Ai o întrebare?</h2>
+    <p>Scrie-ne și îți răspundem cu informațiile de care ai nevoie.</p>
+    <div class="contact-details">
+      <p><b>Email</b><br>instrumentis2026@gmail.com</p>
+      <p><b>Telefon</b><br>+40 237 323 544</p>
+      <p><b>Adresă</b><br>Focșani, Bulevardul Gării 25 Vrancea, România</p> 
+    </div>
+    <p><b>instagram: <a href="https://www.instagram.com/instrumentis.cemk" target="_blank"><img width="20" height="20" src="assets/Insta.png" alt="Instagram"></a></b></p>
+    <p><b>Tik Tok: <a href="https://www.tiktok.com/@instrumentis2?_r=1&_t=ZN-9BXWaharaLb" target="_blank"><img width="20" height="20" src="assets/Tiktok.jpg" alt="Tik Tok"></a></b></p>
+  </div>
+  
+  <form id="contactForm" action="https://formsubmit.co/instrumentis2026@gmail.com" method="POST">
+    <label>Nume<input required name="name" placeholder="Numele tău"></label>
+    <label>Email<input required type="email" name="email" placeholder="email@exemplu.ro"></label>
+    <label>Mesaj<textarea required name="message" rows="5" placeholder="Cum te putem ajuta?"></textarea></label>
+    <button class="btn gold" type="submit">Trimite mesajul</button>
+    <p class="form-note" id="formNote"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div><img src="assets/logo.jpg" alt="Instrumentis"><p>Fiecare notă contează.</p></div>
+  <div><b>Instrumentis</b><a href="catalog.html">Catalog</a><a href="#despre">Despre noi</a><a href="#contact">Contact</a></div>
+  <div>
+    <b>Informații</b>
+    <a href="termeni.html#termeni">Termeni și condiții</a>
+    <a href="termeni.html#confidentialitate">Politica de confidențialitate</a>
+    <a href="termeni.html#livrare">Livrare & retur</a>
+  </div>
+  <div><b>Unde ne găsiți</b><span>Focșani, Bulevardul Gării 25 Vrancea</span><span>România</span></div>
+  <small>© 2026 Instrumentis • Proiect educațional</small>
+</footer>
+
+<!-- SERTAR COȘ -->
+<aside class="cart" id="cart">
+  <div class="cart-head">
+    <h2>Coșul tău</h2>
+    <button id="cartClose" aria-label="Închide coșul">&times;</button>
+  </div>
+  <div id="cartItems" style="flex:1; overflow-y:auto; padding-right:4px;"></div>
+  <div class="cart-footer-box">
+    <div class="cart-shipping-note" id="cartShippingNote">🚚 Transport gratuit la comenzi peste 500 LEI</div>
+    <div class="cart-total"><span>Total estimat</span><strong id="cartTotal">0 LEI</strong></div>
+    <button class="btn gold full" id="checkout">Continuă spre finalizare →</button>
+    <p class="secure">🔒 Comanda este o simulare educațională. Nu se efectuează plăți reale.</p>
+  </div>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="productModal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- POP-UP FINALIZARE COMANDĂ & CONFIRMARE SUCCES -->
+<div id="checkoutModal" class="im-checkout-overlay">
+  
+  <!-- PASUL 1: FORMULAR CHECKOUT COMPLET -->
+  <div class="im-checkout-box" id="imCheckoutBox">
+    <div class="im-checkout-header">
+      <div>
+        <span class="im-checkout-badge">CHECKOUT SECURIZAT</span>
+        <h2>Finalizare Comandă — InstruMentis</h2>
+      </div>
+      <button type="button" id="closeCheckoutModal" class="im-close-btn" aria-label="Închide">&times;</button>
+    </div>
+
+    <form id="checkoutForm" class="im-checkout-grid">
+      <!-- COLOANA STÂNGĂ: DATE CLIENT -->
+      <div class="im-form-col">
+        
+        <!-- Buton Persoană Fizică / Persoană Juridică -->
+        <div class="im-client-tabs">
+          <button type="button" class="im-tab-btn active" id="tabPersFizica" data-client="fizica">
+            👤 Persoană Fizică
+          </button>
+          <button type="button" class="im-tab-btn" id="tabPersJuridica" data-client="juridica">
+            🏢 Persoană Juridică
+          </button>
+        </div>
+
+        <!-- Secțiune Firmă (apare doar la Persoană Juridică) -->
+        <div id="companyFieldsBox" class="im-company-box">
+          <div class="im-company-header">Date Facturare Persoană Juridică</div>
+          <div class="im-row-2">
+            <div class="im-field">
+              <label>Denumire Firmă <span class="req">*</span></label>
+              <input type="text" id="compName" placeholder="ex: SC Music Studio SRL">
+            </div>
+            <div class="im-field">
+              <label>CUI / CIF <span class="req">*</span></label>
+              <input type="text" id="compCui" placeholder="ex: RO12345678">
+            </div>
+          </div>
+          <div class="im-row-2">
+            <div class="im-field">
+              <label>Nr. Reg. Comerțului <span class="req">*</span></label>
+              <input type="text" id="compReg" placeholder="ex: J39/123/2026">
+            </div>
+            <div class="im-field">
+              <label>Cont IBAN (opțional)</label>
+              <input type="text" id="compIban" placeholder="ex: RO49 BTRL ...">
+            </div>
+          </div>
+        </div>
+
+        <div class="im-row-2">
+          <div class="im-field">
+            <label id="custNameLabel">Nume și Prenume <span class="req">*</span></label>
+            <input type="text" id="custName" required placeholder="ex: Popescu Alexandru">
+          </div>
+          <div class="im-field">
+            <label>Număr de telefon <span class="req">*</span></label>
+            <input type="tel" id="custPhone" required placeholder="07xxxxxxxx" maxlength="10">
+          </div>
+        </div>
+
+        <div class="im-field">
+          <label>Adresă de Email (pentru confirmare și factură) <span class="req">*</span></label>
+          <input type="email" id="custEmail" required placeholder="ex: alexandru@email.ro">
+        </div>
+
+        <!-- JUDEȚ ȘI LOCALITATE -->
+        <div class="im-row-2">
+          <div class="im-field">
+            <label>Județ <span class="req">*</span></label>
+            <select id="custCounty" required>
+              <option value="">Selectați județul</option>
+              <option value="Alba">Alba</option>
+              <option value="Arad">Arad</option>
+              <option value="Argeș">Argeș</option>
+              <option value="Bacău">Bacău</option>
+              <option value="Bihor">Bihor</option>
+              <option value="Bistrița-Năsăud">Bistrița-Năsăud</option>
+              <option value="Botoșani">Botoșani</option>
+              <option value="Brăila">Brăila</option>
+              <option value="Brașov">Brașov</option>
+              <option value="București">București</option>
+              <option value="Buzău">Buzău</option>
+              <option value="Călărași">Călărași</option>
+              <option value="Caraș-Severin">Caraș-Severin</option>
+              <option value="Cluj">Cluj</option>
+              <option value="Constanța">Constanța</option>
+              <option value="Covasna">Covasna</option>
+              <option value="Dâmbovița">Dâmbovița</option>
+              <option value="Dolj">Dolj</option>
+              <option value="Galați">Galați</option>
+              <option value="Giurgiu">Giurgiu</option>
+              <option value="Gorj">Gorj</option>
+              <option value="Harghita">Harghita</option>
+              <option value="Hunedoara">Hunedoara</option>
+              <option value="Ialomița">Ialomița</option>
+              <option value="Iași">Iași</option>
+              <option value="Ilfov">Ilfov</option>
+              <option value="Maramureș">Maramureș</option>
+              <option value="Mehedinți">Mehedinți</option>
+              <option value="Mureș">Mureș</option>
+              <option value="Neamț">Neamț</option>
+              <option value="Olt">Olt</option>
+              <option value="Prahova">Prahova</option>
+              <option value="Sălaj">Sălaj</option>
+              <option value="Satu Mare">Satu Mare</option>
+              <option value="Sibiu">Sibiu</option>
+              <option value="Suceava">Suceava</option>
+              <option value="Teleorman">Teleorman</option>
+              <option value="Timiș">Timiș</option>
+              <option value="Tulcea">Tulcea</option>
+              <option value="Vâlcea">Vâlcea</option>
+              <option value="Vaslui">Vaslui</option>
+              <option value="Vrancea">Vrancea</option>
+            </select>
+          </div>
+          <div class="im-field">
+            <label>Localitate <span class="req">*</span></label>
+            <input type="text" id="custCity" required placeholder="ex: Focșani">
+          </div>
+        </div>
+
+        <div class="im-field">
+          <label>Adresă de livrare <span class="req">*</span></label>
+          <input type="text" id="custAddress" required placeholder="ex: Bulevardul Gării, nr. 25, bl. A, ap. 4">
+        </div>
+
+        <div class="im-field" style="margin-bottom:0;">
+          <label>Observații pentru curier (opțional)</label>
+          <input type="text" id="custNotes" placeholder="ex: Sunați cu 15 minute înainte">
+        </div>
+      </div>
+
+      <!-- COLOANA DREAPTĂ: SUMAR COMANDĂ, VOUCHER & PLATĂ -->
+      <div class="im-summary-col">
+        <div>
+          <h3 class="im-summary-title">Sumar Comandă</h3>
+          <div id="checkoutSummaryItems" class="im-summary-items"></div>
+
+          <div class="im-field">
+            <label>Metodă de plată <span class="req">*</span></label>
+            <select id="custPayment">
+              <option value="ramburs">💵 Plată ramburs la curier (numerar/card)</option>
+              <option value="card">💳 Plată online cu cardul bancar</option>
+              <option value="op">🏦 Transfer bancar (Ordin de plată)</option>
+            </select>
+          </div>
+
+          <!-- CÂMPURI CARD AUTOMATIZATE -->
+          <div id="cardDetailsContainer" class="im-card-box" style="display:none;">
+            <h4>Detalii Card Bancar (Securizat 3D)</h4>
+            <div class="im-field">
+              <label>Număr card</label>
+              <input type="text" id="cardNumber" placeholder="4000 1234 5678 9010" maxlength="19" autocomplete="off">
+            </div>
+            <div class="im-row-2">
+              <div class="im-field" style="margin-bottom:0;">
+                <label>Data expirării</label>
+                <input type="text" id="cardExp" placeholder="LL/AA" maxlength="5" autocomplete="off">
+              </div>
+              <div class="im-field" style="margin-bottom:0;">
+                <label>CVV / CVC</label>
+                <input type="password" id="cardCvv" placeholder="123" maxlength="3" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <!-- COD PROMOȚIONAL -->
+          <div class="im-promo-box">
+            <label for="promoCodeInput">Ai un cod promoțional?</label>
+            <div class="im-promo-input-row">
+              <input type="text" id="promoCodeInput" placeholder="ex: InstuMentis10" autocomplete="off">
+              <button type="button" id="applyPromoBtn" class="im-promo-btn">Aplică</button>
+            </div>
+            <div id="promoFeedback" class="im-promo-feedback"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="im-totals">
+            <div class="im-total-row">
+              <span>Subtotal produse:</span>
+              <span id="checkoutSubtotal" translate="no" lang="ro">0 LEI</span>
+            </div>
+            <div class="im-total-row im-discount-row" id="checkoutDiscountRow" style="display:none;">
+              <span>Reducere (<span id="appliedPromoLabel">InstuMentis10 -10%</span>):</span>
+              <span id="checkoutDiscount" translate="no" lang="ro">-0 LEI</span>
+            </div>
+            <div class="im-total-row">
+              <span>Transport curier rapid:</span>
+              <span id="checkoutShipping" translate="no" lang="ro">0 LEI</span>
+            </div>
+            <div class="im-total-row grand">
+              <span>Total de plată:</span>
+              <span id="checkoutGrandTotal" translate="no" lang="ro">0 LEI</span>
+            </div>
+          </div>
+
+          <button type="submit" class="im-submit-btn">Plasează Comanda</button>
+          <p class="im-sim-note">🔒 Proiect educațional — nu se procesează plăți reale.</p>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- PASUL 2: POP-UP COMANDĂ FINALIZATĂ CU SUCCES -->
+  <div class="im-success-box" id="imSuccessBox" style="display:none;">
+    <div class="im-success-check">
+      <svg viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+
+    <span class="im-checkout-badge" style="margin-bottom:8px; display:inline-block;">CONFIRMARE ÎNREGISTRATĂ</span>
+    <h2>Comandă Finalizată cu Succes!</h2>
+    <p class="im-success-sub">
+      Îți mulțumim, <strong id="succCustomerName"></strong>! Am înregistrat comanda ta și am trimis detaliile pe <span id="succEmail" style="color:var(--gold2);"></span>.
+    </p>
+
+    <div class="im-order-code-card">
+      <div>
+        <small>NUMĂR COMANDĂ</small>
+        <strong id="succOrderNumber">#IM-00000</strong>
+      </div>
+      <button type="button" id="copyOrderCodeBtn" class="im-copy-btn">Copiază codul</button>
+    </div>
+
+    <div class="im-receipt-box">
+      <div class="im-receipt-row">
+        <span>Tip client:</span>
+        <span id="succClientType">Persoană Fizică</span>
+      </div>
+      <div class="im-receipt-row" id="succCompanyRow" style="display:none;">
+        <span>Date firmă:</span>
+        <span id="succCompanyDetails"></span>
+      </div>
+      <div class="im-receipt-row">
+        <span>Adresă livrare:</span>
+        <span id="succAddress"></span>
+      </div>
+      <div class="im-receipt-row">
+        <span>Metodă de plată:</span>
+        <span id="succPayment"></span>
+      </div>
+      <div class="im-receipt-row">
+        <span>Termen livrare estimat:</span>
+        <span>2–5 zile lucrătoare</span>
+      </div>
+      <div class="im-receipt-row" id="succDiscountRow" style="display:none;">
+        <span>Reducere aplicată:</span>
+        <span id="succDiscount" style="color:#4ade80;" translate="no" lang="ro"></span>
+      </div>
+      <div class="im-receipt-row">
+        <span>Total comandă:</span>
+        <span id="succTotal" style="color:var(--gold2); font-size:15px;" translate="no" lang="ro"></span>
+      </div>
+    </div>
+
+    <button type="button" id="finishSuccessBtn" class="im-submit-btn">Înapoi la magazin</button>
+  </div>
+
+</div>
+
+<!-- POP-UP CINEMA SPOT PUBLICITAR -->
+<div id="spotCinemaModal" class="spot-modal-overlay">
+  <div class="spot-modal-box">
+    <div class="spot-modal-header">
+      <div>
+        <span class="eyebrow" style="margin:0; font-size:10px;">SPOT PUBLICITAR OFICIAL</span>
+        <h3>InstruMentis — Fiecare notă contează</h3>
+      </div>
+      <button type="button" id="closeSpotModalBtn" class="im-close-btn" aria-label="Închide">&times;</button>
+    </div>
+    <div class="spot-modal-player">
+      <video id="modalSpotVideo" controls playsinline>
+        <source src="assets/spot.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</div>
+
+<!-- WIDGET CHATBOT AI -->
+<button class="ai-chat-btn" id="aiChatToggle" aria-label="Asistent AI">💬</button>
+<div class="ai-chat-window" id="aiChatWindow">
+  <div class="ai-chat-header">
+    <div class="ai-chat-title">
+      <div class="ai-chat-dot"></div>
+      <h3>Asistent Instrumentis</h3>
+    </div>
+    <button class="ai-chat-close" id="aiChatClose">&times;</button>
+  </div>
+  <div class="ai-chat-messages" id="aiChatMessages">
+    <div class="ai-msg bot">
+      Salut! Sunt asistentul tău virtual InstruMentis. Cu ce te pot ajuta legat de produsele, prețurile, comanda sau datele noastre de contact?
+    </div>
+  </div>
+  <div class="ai-chat-input-area">
+    <input type="text" id="aiChatInput" placeholder="Întreabă ceva despre site..." autocomplete="off">
+    <button class="ai-chat-send" id="aiChatSend">Trimite</button>
+  </div>
+</div>
+
+<!--Recenzii/Newsletter-->
+<script>
+  (function initEngageSections() {
+    document.querySelectorAll('#imFaqList .im-faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    const defaultReviews = [
+      { name: "Matei Popescu", product: "Chitară electrică", rating: 5, text: "Sunet excelent și finisaj impecabil! A ajuns în 2 zile la București, ambalată foarte bine." },
+      { name: "Elena Ionescu", product: "Vioară", rating: 5, text: "O recomand cu drag pentru elevii de la liceul de muzică. Calitate peste așteptări la acest preț." },
+      { name: "Vlad Dumitrescu", product: "Interfață Audio", rating: 5, text: "Conectare rapidă, fără zgomot de fundal. Consultanța primită înainte de comandă m-a ajutat enorm." }
+    ];
+
+    const defaultNames = new Set(defaultReviews.map(r => r.name));
+    let savedReviews = JSON.parse(localStorage.getItem('instrumentis-reviews') || 'null');
+    let reviews = savedReviews
+      ? savedReviews.map(r => ({ ...r, isCustom: r.isCustom || !defaultNames.has(r.name) }))
+      : defaultReviews;
+
+    const starSpans = document.querySelectorAll('#imStarPicker span');
+    const ratingInput = document.getElementById('imRatingVal');
+
+    starSpans.forEach(star => {
+      star.addEventListener('click', () => {
+        const val = Number(star.dataset.val);
+        ratingInput.value = val;
+        starSpans.forEach(s => {
+          s.classList.toggle('active', Number(s.dataset.val) <= val);
+        });
+      });
+    });
+
+    function renderReviews() {
+      const listEl = document.getElementById('imReviewsList');
+      const countEl = document.getElementById('imRevCount');
+      const avgEl = document.getElementById('imAvgRating');
+      if (!listEl) return;
+
+      listEl.innerHTML = reviews.map((r, idx) => {
+        const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+        return `
+          <article class="im-review-card">
+            <div class="im-review-top">
+              <span class="im-review-author">${r.name}</span>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="im-review-stars">${stars}</span>
+                ${r.isCustom ? `<button type="button" class="im-del-rev-btn" onclick="deleteCustomReview(${idx})" title="Șterge recenzia">&times; Șterge</button>` : ''}
+              </div>
+            </div>
+            <span class="im-review-prod">${r.product}</span>
+            <p class="im-review-text">${r.text}</p>
+          </article>
+        `;
+      }).join('');
+
+      if (countEl) countEl.textContent = reviews.length;
+      if (avgEl) {
+        const avg = (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1);
+        avgEl.textContent = `${avg} / 5 ★`;
+      }
+    }
+
+    window.deleteCustomReview = function(index) {
+      reviews.splice(index, 1);
+      localStorage.setItem('instrumentis-reviews', JSON.stringify(reviews));
+      renderReviews();
+      if (typeof toast === 'function') toast('Recenzia a fost ștearsă.');
+    };
+
+    const revForm = document.getElementById('imReviewForm');
+    if (revForm) {
+      revForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const newRev = {
+          name: document.getElementById('imRevName').value.trim(),
+          product: document.getElementById('imRevProduct').value.trim(),
+          rating: Number(ratingInput.value) || 5,
+          text: document.getElementById('imRevText').value.trim(),
+          isCustom: true
+        };
+        reviews.unshift(newRev);
+        localStorage.setItem('instrumentis-reviews', JSON.stringify(reviews));
+        renderReviews();
+        revForm.reset();
+        ratingInput.value = 5;
+        starSpans.forEach(s => s.classList.add('active'));
+        if (typeof toast === 'function') toast('Mulțumim! Recenzia ta a fost publicată.');
+      });
+    }
+
+    renderReviews();
+
+    const nlForm = document.getElementById('imNewsletterForm');
+    const nlFeedback = document.getElementById('imNlFeedback');
+    if (nlForm) {
+      nlForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('imNlEmail').value.trim();
+        if (!email) return;
+        nlFeedback.style.display = 'block';
+        nlFeedback.textContent = `✓ Adresa ${email} a fost abonată cu succes la newsletter-ul InstruMentis!`;
+        nlForm.reset();
+        if (typeof toast === 'function') toast('Te-ai abonat cu succes la newsletter!');
+      });
+    }
+  })();
+</script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
