@@ -94,8 +94,15 @@ function money(price) {
 
 
 /* ========================================
-4. AFIȘAREA PRODUSELOR
+4. AFIȘAREA PRODUSELOR (CU „VEZI MAI MULT” PE MOBIL)
 ======================================== */
+
+let mobileVisibleCount = 6;
+const MOBILE_STEP = 6;
+
+function isMobileView() {
+    return window.innerWidth <= 768;
+}
 
 function renderProducts() {
     if (!grid || typeof products === 'undefined') return;
@@ -115,12 +122,19 @@ function renderProducts() {
         return matchesCategory && matchesSearch && matchesPrice;
     });
 
+    const loadMoreWrap = $('#loadMoreWrap');
+    const loadMoreBtn = $('#loadMoreBtn');
+
     if (!list.length) {
         grid.innerHTML = '<p style="padding: 20px; color: #aaa;">Nu am găsit produse în acest buget pentru categoria selectată.</p>';
+        if (loadMoreWrap) loadMoreWrap.style.display = 'none';
         return;
     }
 
-    grid.innerHTML = list.map(product => {
+    // Pe telefon limităm afișarea la mobileVisibleCount; pe desktop le arătăm pe toate
+    const visibleList = isMobileView() ? list.slice(0, mobileVisibleCount) : list;
+
+    grid.innerHTML = visibleList.map(product => {
         const outOfStock = product.stock <= 0;
         const stockInline = outOfStock
             ? `<span style="font-size:11px; color:#f87171; margin-left:6px; white-space:nowrap;">• Epuizat</span>`
@@ -151,6 +165,26 @@ function renderProducts() {
         </article>
         `;
     }).join('');
+
+    // Gestionare afișare buton „Vezi mai multe produse”
+    if (loadMoreWrap && loadMoreBtn) {
+        if (isMobileView() && list.length > mobileVisibleCount) {
+            const remaining = list.length - mobileVisibleCount;
+            loadMoreBtn.textContent = `Vezi mai multe produse (${remaining} rămase)`;
+            loadMoreWrap.style.display = 'block';
+        } else {
+            loadMoreWrap.style.display = 'none';
+        }
+    }
+}
+
+// Eveniment click pe butonul „Vezi mai multe”
+const loadMoreBtnEl = $('#loadMoreBtn');
+if (loadMoreBtnEl) {
+    loadMoreBtnEl.addEventListener('click', () => {
+        mobileVisibleCount += MOBILE_STEP;
+        renderProducts();
+    });
 }
 
 
@@ -438,10 +472,15 @@ if (modalContentEl) {
 const minPriceInput = $('#minPrice');
 const maxPriceInput = $('#maxPrice');
 
-if (filter) filter.addEventListener('change', renderProducts);
-if (search) search.addEventListener('input', renderProducts);
-if (minPriceInput) minPriceInput.addEventListener('input', renderProducts);
-if (maxPriceInput) maxPriceInput.addEventListener('input', renderProducts);
+function resetAndRender() {
+    mobileVisibleCount = MOBILE_STEP;
+    renderProducts();
+}
+
+if (filter) filter.addEventListener('change', resetAndRender);
+if (search) search.addEventListener('input', resetAndRender);
+if (minPriceInput) minPriceInput.addEventListener('input', resetAndRender);
+if (maxPriceInput) maxPriceInput.addEventListener('input', resetAndRender);
 
 document.querySelectorAll('.cat-grid button').forEach(button => {
     button.addEventListener('click', () => {
@@ -454,7 +493,7 @@ document.querySelectorAll('.cat-grid button').forEach(button => {
         const selectedCategory = button.dataset.filter || '';
         if (filter) {
             filter.value = selectedCategory;
-            renderProducts();
+            resetAndRender();
             const catalogSec = $('#catalog');
             if (catalogSec) catalogSec.scrollIntoView({ behavior: 'smooth' });
         } else {
