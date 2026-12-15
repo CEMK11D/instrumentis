@@ -62,11 +62,14 @@
       <a href="index.html" class="btn outline">← Înapoi la pagina principală</a>
     </div>
 
+    
     <div class="section-head row">
       <div>
         <p class="eyebrow">CATALOG COMPLET</p>
         <h2>Instrumente și echipamente</h2>
       </div>
+
+      
       <div class="filters">
         <input id="search" type="search" placeholder="Caută un produs...">
         <select id="filter"><option value="">Toate categoriile</option></select>
@@ -75,6 +78,16 @@
           <input id="maxPrice" type="number" min="0" placeholder="Preț max (LEI)">
       </div>
     </div>
+        <!-- BARA DE PROGRES CAMPANIE MICROFON CADOU -->
+<div class="im-promo-bar-container" id="catalogPromoContainer">
+  <div class="im-promo-bar-header">
+    <span id="promoBarText">🎤 Adaugă <strong>2 produse</strong> în coș și primești automat un <strong>Microfon CADOU</strong>!</span>
+    <span id="promoBarCount" class="im-promo-step">0 / 2</span>
+  </div>
+  <div class="im-promo-track">
+    <div class="im-promo-fill" id="promoBarFill" style="width: 0%;"></div>
+  </div>
+</div>
 
         <div class="product-grid" id="productGrid"></div>
 

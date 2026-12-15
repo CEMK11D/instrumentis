@@ -5,9 +5,9 @@
 const FREE_MIC_ID = 'promo-free-mic-2026';
 const FREE_MIC_ITEM = {
     id: FREE_MIC_ID,
-    name: '🎤 Microfon InstruMentis (CADOU)',
+    name: 'Microfon InstruMentis (CADOU)',
     price: 0,
-    image: 'logo.jpg',
+    image: 'Microfon.jpg', 
     isGift: true
 };
 
@@ -274,7 +274,10 @@ function renderCart() {
     }
 
     const cartItems = $('#cartItems');
-    if (!cartItems) return;
+    if (!cartItems) {
+        updateCatalogPromoBar();
+        return;
+    }
 
     const paidCount = getPaidItemsCount();
 
@@ -306,7 +309,7 @@ function renderCart() {
             if (item.id === FREE_MIC_ID) {
                 return `
                     <div class="cart-item" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px; background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.35); border-radius: 8px; padding: 10px;">
-                        <div style="width: 50px; height: 50px; border-radius: 6px; background: #1c1c20; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;">🎤</div>
+                        <img src="assets/${FREE_MIC_ITEM.image}" alt="${FREE_MIC_ITEM.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; flex-shrink: 0;">
                         <div style="flex: 1;">
                             <b style="font-size: 13.5px; display: block; color: #f0d58a;">${FREE_MIC_ITEM.name}</b>
                             <small style="color: #86efac; font-size: 11px; display: block;">Cadou automat • Campanie 1–31 Dec. (2+ produse)</small>
@@ -354,8 +357,9 @@ function renderCart() {
         cartTotal.setAttribute('lang', 'ro');
         cartTotal.textContent = money(total);
     }
-}
 
+    updateCatalogPromoBar();
+}
 
 /* ========================================
 8. NOTIFICĂRI TOAST
@@ -701,7 +705,7 @@ function renderCheckoutSummary() {
         if (item.id === FREE_MIC_ID) {
             return `
                 <div class="im-sum-item" style="background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.3); border-radius: 8px; padding: 6px 8px;">
-                    <div style="width: 38px; height: 38px; border-radius: 6px; background: #1c1c20; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;">🎤</div>
+                    <img src="assets/${FREE_MIC_ITEM.image}" alt="${FREE_MIC_ITEM.name}" style="width: 38px; height: 38px; object-fit: cover; border-radius: 6px; flex-shrink: 0;">
                     <div class="im-sum-info">
                         <b style="color:#f0d58a;">${FREE_MIC_ITEM.name}</b>
                         <small style="color:#86efac;">0 LEI • Campanie 1–31 Dec. (2+ produse)</small>
@@ -1298,3 +1302,31 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 })();
+
+function updateCatalogPromoBar() {
+  const container = document.getElementById('catalogPromoContainer');
+  const textEl = document.getElementById('promoBarText');
+  const countEl = document.getElementById('promoBarCount');
+  const fillEl = document.getElementById('promoBarFill');
+
+  if (!container || !textEl || !countEl || !fillEl) return;
+
+  const totalProduse = getPaidItemsCount();
+
+  if (totalProduse === 0) {
+    container.classList.remove('unlocked');
+    textEl.innerHTML = '🎤 Adaugă <strong>2 produse</strong> în coș și primești automat un <strong>Microfon CADOU</strong>!';
+    countEl.textContent = '0 / 2';
+    fillEl.style.width = '0%';
+  } else if (totalProduse === 1) {
+    container.classList.remove('unlocked');
+    textEl.innerHTML = '🎤 Mai adaugă <strong>1 produs</strong> și primești automat un <strong>Microfon CADOU</strong>!';
+    countEl.textContent = '1 / 2';
+    fillEl.style.width = '50%';
+  } else {
+    container.classList.add('unlocked');
+    textEl.innerHTML = '🎉 Felicitări! Ai deblocat <strong>1x Microfon InstruMentis CADOU (0 LEI)</strong> în coș!';
+    countEl.textContent = '2 / 2 ✓';
+    fillEl.style.width = '100%';
+  }
+}
