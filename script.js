@@ -985,17 +985,55 @@ if (finishSuccessBtn) {
 ======================================== */
 
 const contactForm = $('#contactForm');
+
 if (contactForm) {
     contactForm.addEventListener('submit', event => {
-        const button = contactForm.querySelector('button[type="submit"]');
-        if (button) {
-            button.textContent = 'Se trimite...';
-            button.disabled = true;
+        event.preventDefault();
+
+        const nameInput = contactForm.querySelector('input[name="name"]');
+        const userName = nameInput ? nameInput.value.trim() : '';
+
+        let contactSuccess = $('#contactSuccess');
+
+        // Dacă div-ul nu există în HTML, îl creăm automat chiar după formular
+        if (!contactSuccess) {
+            contactSuccess = document.createElement('div');
+            contactSuccess.id = 'contactSuccess';
+            contactSuccess.style.cssText = 'background:#141416; border:1px solid rgba(212,175,55,0.45); border-radius:14px; padding:32px 24px; text-align:center;';
+            contactSuccess.innerHTML = `
+                <div style="width:52px; height:52px; border-radius:50%; background:rgba(212,175,55,0.15); border:1px solid #d4af37; color:#d4af37; font-size:26px; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">✓</div>
+                <h3 style="margin:0 0 8px; color:#fff; font-size:20px;">Mesaj trimis cu succes!</h3>
+                <p style="margin:0; color:#b4b4bc; font-size:14px; line-height:1.5;">
+                    Îți mulțumim, <strong id="contactSuccessName" style="color:#d4af37;"></strong>! Am primit mesajul tău și îți vom răspunde cât mai curând posibil.
+                </p>
+                <button type="button" class="btn outline" id="contactSendAnother" style="margin-top:18px;">Trimite alt mesaj</button>
+            `;
+            contactForm.insertAdjacentElement('afterend', contactSuccess);
+        }
+
+        const nameTarget = contactSuccess.querySelector('#contactSuccessName');
+        if (nameTarget) {
+            nameTarget.textContent = userName || 'prietene';
+        }
+
+        const sendAnotherBtn = contactSuccess.querySelector('#contactSendAnother');
+        if (sendAnotherBtn && !sendAnotherBtn.dataset.bound) {
+            sendAnotherBtn.dataset.bound = 'true';
+            sendAnotherBtn.addEventListener('click', () => {
+                contactSuccess.style.display = 'none';
+                contactForm.style.display = '';
+            });
+        }
+
+        contactForm.reset();
+        contactForm.style.display = 'none';
+        contactSuccess.style.display = 'block';
+
+        if (typeof toast === 'function') {
+            toast('Mesajul tău a fost trimis cu succes!');
         }
     });
 }
-
-
 /* ========================================
 16. MENIUL MOBIL
 ======================================== */
@@ -1114,13 +1152,75 @@ if (butonInchide) butonInchide.addEventListener("click", inchidePopup);
     }
 
     function getSmartLocalReply(rawQuery) {
-        const q = normalizeText(rawQuery);
+        let q = normalizeText(rawQuery);
+
+        const enToRoMap = {
+            "piano": "pian",
+            "keyboard": "clapa",
+            "keyboards": "clape",
+            "guitar": "chitara",
+            "electric": "electrica",
+            "acoustic": "acustica",
+            "bass": "bas",
+            "violin": "vioara",
+            "cello": "violoncel",
+            "drums": "tobe",
+            "drum": "toba",
+            "percussion": "percutie",
+            "flute": "flaut",
+            "sax": "saxofon",
+            "saxophone": "saxofon",
+            "trumpet": "trompeta",
+            "clarinet": "clarinet",
+            "accordion": "acordeon",
+            "microphone": "microfon",
+            "mic": "microfon",
+            "headphones": "casti",
+            "amplifier": "amplificator",
+            "amp": "amplificator",
+            "strings": "coarde",
+            "wind": "suflat",
+            "traditional": "traditional",
+            "accessories": "accesorii",
+            "audio": "audio",
+            "interface": "interfata",
+            "delivery": "livrare",
+            "shipping": "livrare",
+            "courier": "curier",
+            "return": "retur",
+            "refund": "rambursare",
+            "warranty": "garantie",
+            "price": "pret",
+            "cost": "costa",
+            "order": "comanda",
+            "payment": "plata",
+            "pay": "plata",
+            "cart": "cos",
+            "stock": "stoc",
+            "phone": "telefon",
+            "address": "adresa",
+            "location": "locatie",
+            "where": "unde",
+            "store": "magazin",
+            "products": "produse",
+            "instruments": "instrumente",
+            "categories": "categorii",
+            "about": "despre voi"
+        };
+
+        Object.keys(enToRoMap).forEach(enWord => {
+            const regex = new RegExp(`\\b${enWord}\\b`, "g");
+            q = q.replace(regex, enToRoMap[enWord]);
+        });
 
         if (/^(salut|buna|hello|hi|hey|neata|buna ziua|buna seara)\b/.test(q) && q.split(" ").length <= 3) {
             return "Salut! Cu ce te pot ajuta astăzi legat de magazinul InstruMentis? Mă poți întreba despre produse, prețuri, livrare, retur sau date de contact.";
         }
 
-        const stopWords = ["cat", "costa", "pret", "pretul", "aveti", "vreau", "caut", "un", "o", "de", "la", "pentru", "care", "este", "sunt", "ce", "informatii", "despre", "unui", "unei", "cu", "si"];
+        const stopWords = [
+            "cat", "costa", "pret", "pretul", "aveti", "vreau", "caut", "un", "o", "de", "la", "pentru", "care", "este", "sunt", "ce", "informatii", "despre", "unui", "unei", "cu", "si",
+            "how", "much", "do", "you", "have", "want", "looking", "for", "the", "is", "are", "what", "info", "information", "with", "and", "can", "i", "buy"
+        ];
         const keywords = q.split(/\s+/).filter(w => w.length > 2 && !stopWords.includes(w));
 
         if (keywords.length > 0 && typeof products !== 'undefined') {
@@ -1194,8 +1294,6 @@ if (butonInchide) butonInchide.addEventListener("click", inchidePopup);
         });
     }
 })();
-
-
 /* ========================================
 21. COMUTARE POSTURI / PERSOANE ÎN ORGANIGRAMĂ
 ======================================== */

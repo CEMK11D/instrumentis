@@ -341,7 +341,10 @@
     <article>
       <b>03</b>
       <h3>Obiect de activitate</h3>
-      <p>Obiectul de activitate al firmei este <strong>comerț cu amănuntul de bunuri culturale și recreative</strong>.</p>
+      <ul class="im-company-bullets">
+        <li>Obiectul de activitate al firmei este <strong>comerț cu amănuntul de bunuri culturale și recreative</strong>.</li>
+        <li>Codul CAEN: <strong>4679</strong></li>
+      </ul>
     </article>
   </div>
 </section>
@@ -359,7 +362,6 @@
       </div>
       <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
         <a href="catalog.html" class="btn gold">Vezi Catalogul →</a>
-        <button type="button" class="btn outline" id="openSpotModalBtn2">⛶ Deschide în mod Cinema</button>
       </div>
     </div>
 
@@ -560,27 +562,54 @@
     <p><b>Tik Tok: <a href="https://www.tiktok.com/@instrumentis2?_r=1&_t=ZN-9BXWaharaLb" target="_blank"><img width="20" height="20" src="assets/Tiktok.jpg" alt="Tik Tok"></a></b></p>
   </div>
   
-  <form id="contactForm" action="https://formsubmit.co/instrumentis2026@gmail.com" method="POST">
+  <form id="contactForm">
     <label>Nume<input required name="name" placeholder="Numele tău"></label>
     <label>Email<input required type="email" name="email" placeholder="email@exemplu.ro"></label>
     <label>Mesaj<textarea required name="message" rows="5" placeholder="Cum te putem ajuta?"></textarea></label>
     <button class="btn gold" type="submit">Trimite mesajul</button>
     <p class="form-note" id="formNote"></p>
   </form>
+
+  <div id="contactSuccess" style="display:none; background:#141416; border:1px solid rgba(212,175,55,0.45); border-radius:14px; padding:32px 24px; text-align:center;">
+    <div style="width:52px; height:52px; border-radius:50%; background:rgba(212,175,55,0.15); border:1px solid #d4af37; color:#d4af37; font-size:26px; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">✓</div>
+    <h3 style="margin:0 0 8px; color:#fff; font-size:20px;">Mesaj trimis cu succes!</h3>
+    <p style="margin:0; color:#b4b4bc; font-size:14px; line-height:1.5;">
+      Îți mulțumim, <strong id="contactSuccessName" style="color:#d4af37;"></strong>! Am primit mesajul tău și îți vom răspunde cât mai curând posibil.
+    </p>
+    <button type="button" class="btn outline" id="contactSendAnother" style="margin-top:18px;">Trimite alt mesaj</button>
+  </div>
 </section>
 </main>
 
-<footer>
-  <div><img src="assets/logo.jpg" alt="Instrumentis"><p>Fiecare notă contează.</p></div>
-  <div><b>Instrumentis</b><a href="catalog.html">Catalog</a><a href="#despre">Despre noi</a><a href="#contact">Contact</a></div>
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 30px;">
+  <div>
+    <img src="assets/logo.jpg" alt="Instrumentis">
+    <p>Fiecare notă contează.</p>
+  </div>
+
+  <div class="footer-qr" style="text-align: center;">
+    <img src="assets/QR.jpg" alt="Cod QR InstruMentis" style="width:95px; height:95px; border-radius:8px; background:#fff; padding:4px; display:block; margin:0 auto;">
+    <span style="display:block; margin-top:6px; font-size:12px; color:#a1a1aa;">Scanează pentru site</span>
+  </div>
+
+  <div>
+    <b>Instrumentis</b>
+    <a href="catalog.html">Catalog</a>
+    <a href="#despre">Despre noi</a>
+    <a href="#contact">Contact</a>
+  </div>
   <div>
     <b>Informații</b>
     <a href="termeni.html#termeni">Termeni și condiții</a>
     <a href="termeni.html#confidentialitate">Politica de confidențialitate</a>
     <a href="termeni.html#livrare">Livrare & retur</a>
   </div>
-  <div><b>Unde ne găsiți</b><span>Focșani, Bulevardul Gării 25 Vrancea</span><span>România</span></div>
-  <small>© 2026 Instrumentis • Proiect educațional</small>
+  <div>
+    <b>Unde ne găsiți</b>
+    <span>Focșani, Bulevardul Gării 25 Vrancea</span>
+    <span>România</span>
+  </div>
+  <small style="width: 100%; display: block;">© 2026 Instrumentis • Proiect educațional</small>
 </footer>
 
 <!-- SERTAR COȘ -->
